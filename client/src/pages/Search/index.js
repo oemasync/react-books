@@ -23,7 +23,6 @@ class Search extends Component {
     axios
       .get(url)
       .then((res) => {
-        //console.log(res);
         this.displayRes(res.data);
       })
       .catch((err) => console.log(err));
@@ -58,10 +57,9 @@ class Search extends Component {
               <BookList>
                 {this.state.books.map((book) => {
                   return (
-                    <div className="book-card">
+                    <div key={book.id} className="book-card">
                       <div>
                         <BookListItem
-                          key={book.id}
                           authors={
                             book.volumeInfo.authors
                               ? book.volumeInfo.authors
