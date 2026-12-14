@@ -1,4 +1,5 @@
 import React from "react";
+import PropTypes from "prop-types";
 import Thumbnail from "../Thumbnail";
 import { Container, Row, Col } from "../Grid";
 
@@ -6,6 +7,14 @@ import { Container, Row, Col } from "../Grid";
 export function BookList({ children }) {
   return <ul className="list-group">{children}</ul>;
 }
+
+BookList.propTypes = {
+  children: PropTypes.node,
+};
+
+BookList.defaultProps = {
+  children: null,
+};
 
 // RecipeListItem renders a bootstrap list item containing data from the recipe api call
 export class BookListItem extends React.Component {
@@ -40,3 +49,19 @@ export class BookListItem extends React.Component {
     );
   }
 }
+
+BookListItem.propTypes = {
+  thumbnail: PropTypes.string,
+  title: PropTypes.string,
+  authors: PropTypes.arrayOf(PropTypes.string),
+  synopsis: PropTypes.string,
+  link: PropTypes.string,
+};
+
+BookListItem.defaultProps = {
+  thumbnail: "",
+  title: "",
+  authors: [],
+  synopsis: "",
+  link: "",
+};
