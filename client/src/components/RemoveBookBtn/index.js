@@ -7,8 +7,6 @@ function RemoveBookBtn(props) {
       type="danger"
       className="delete-btn"
       {...props}
-      role="button"
-      tabIndex="0"
     >
       Delete
     </Button>
