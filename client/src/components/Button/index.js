@@ -1,4 +1,5 @@
 import React from "react";
+import PropTypes from "prop-types";
 
 // Destructuring the type, className, children and onClick props, applying them to the button element
 function Button({ type = "default", className, children, onClick }) {
@@ -11,5 +12,19 @@ function Button({ type = "default", className, children, onClick }) {
     </button>
   );
 }
+
+Button.propTypes = {
+  type: PropTypes.string,
+  className: PropTypes.string,
+  children: PropTypes.node,
+  onClick: PropTypes.func,
+};
+
+Button.defaultProps = {
+  type: "default",
+  className: "",
+  children: null,
+  onClick: null,
+};
 
 export default Button;
