@@ -46,10 +46,9 @@ class Saved extends Component {
                 {this.state.savedBooks.map((book) => {
                   console.log(book);
                   return (
-                    <div className="book-card">
+                    <div key={book._id} className="book-card">
                       <div>
                         <BookListItem
-                          key={book._id}
                           authors={book.authors}
                           title={book.title}
                           synopsis={book.synopsis}
