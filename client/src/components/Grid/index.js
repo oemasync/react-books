@@ -1,4 +1,5 @@
 import React from "react";
+import PropTypes from "prop-types";
 
 // Exporting the Container, Row, and Col components from this file
 
@@ -17,7 +18,7 @@ export function Row({ fluid, children }) {
 export function Col({ size, children }) {
   return (
     <div
-      className={size
+      className={(size || "")
         .split(" ")
         .map((size) => "col-" + size)
         .join(" ")}
@@ -26,3 +27,33 @@ export function Col({ size, children }) {
     </div>
   );
 }
+
+Container.propTypes = {
+  fluid: PropTypes.bool,
+  children: PropTypes.node,
+};
+
+Container.defaultProps = {
+  fluid: false,
+  children: null,
+};
+
+Row.propTypes = {
+  fluid: PropTypes.bool,
+  children: PropTypes.node,
+};
+
+Row.defaultProps = {
+  fluid: false,
+  children: null,
+};
+
+Col.propTypes = {
+  size: PropTypes.string,
+  children: PropTypes.node,
+};
+
+Col.defaultProps = {
+  size: "",
+  children: null,
+};
